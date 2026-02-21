@@ -1,0 +1,5 @@
+# Core dependencies (Python 3.11+)
+# See pyproject.toml for project metadata
+
+# Optional: Numba backend for faster MCTS
+# numba>=0.59

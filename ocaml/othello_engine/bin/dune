@@ -1,0 +1,4 @@
+(executable
+ (name othello_engine)
+ (libraries unix))
+

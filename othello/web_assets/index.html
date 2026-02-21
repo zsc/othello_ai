@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Othello — MCTS/UCT</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-title">Othello</div>
+          <div class="brand-subtitle">Bitboard + MCTS/UCT</div>
+        </div>
+        <div id="status" class="status">Loading…</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-panel">
+        <div id="board" class="board" aria-label="Othello board"></div>
+        <div class="hint">
+          Click a square to play (a1 is bottom-left). Legal moves show as a small dot.
+        </div>
+      </section>
+
+      <section class="sidebar">
+        <div class="card">
+          <div class="card-title">Game</div>
+          <div class="form-row">
+            <label for="blackKind">Black</label>
+            <select id="blackKind">
+              <option value="human">human</option>
+              <option value="mcts" selected>mcts</option>
+            </select>
+
+            <label for="whiteKind">White</label>
+            <select id="whiteKind">
+              <option value="human">human</option>
+              <option value="mcts" selected>mcts</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button id="newGame" class="primary">New game</button>
+            <button id="passBtn">Pass</button>
+            <button id="aiStep">AI move</button>
+          </div>
+
+          <label class="checkbox">
+            <input id="autoPlay" type="checkbox" />
+            Auto-play (AI turns)
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-title">MCTS</div>
+          <div class="grid2">
+            <label>
+              Time (s)
+              <input id="timeLimit" type="number" min="0" step="0.01" value="0.3" />
+            </label>
+            <label>
+              Iter
+              <input id="iterLimit" type="number" min="0" step="1" value="0" />
+            </label>
+            <label>
+              UCT c
+              <input id="uctC" type="number" step="0.1" value="1.4" />
+            </label>
+            <label>
+              Seed
+              <input id="seed" type="number" step="1" value="0" />
+            </label>
+            <label class="span2">
+              Rollout
+              <select id="rollout">
+                <option value="random" selected>random</option>
+                <option value="bias">bias (corners/edges)</option>
+              </select>
+            </label>
+            <label class="span2">
+              Engine
+              <select id="engine">
+                <option value="python" selected>python</option>
+                <option value="numba">numba</option>
+                <option value="ocaml">ocaml</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Record & Replay</div>
+          <div class="replay-row">
+            <button id="replayStart" title="Start">|&lt;</button>
+            <button id="replayPrev" title="Previous">&lt;</button>
+            <button id="replayPlay" title="Play/Pause">Play</button>
+            <button id="replayNext" title="Next">&gt;</button>
+            <button id="replayEnd" title="End">&gt;|</button>
+            <div id="replayPos" class="replay-pos">0/0</div>
+          </div>
+          <div id="evalLine" class="eval-line">Eval: —</div>
+          <div class="actions">
+            <button id="enterReplay">Replay</button>
+            <button id="exitReplay">Back to live</button>
+            <label class="filebtn">
+              Load JSON
+              <input id="upload" type="file" accept="application/json" />
+            </label>
+            <button id="download">Download JSON</button>
+          </div>
+          <textarea id="moves" class="moves" rows="10" readonly></textarea>
+        </div>
+
+        <div class="footer">
+          Coordinates: <code>a1</code> is bottom-left; ranks print <code>8 → 1</code>.
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

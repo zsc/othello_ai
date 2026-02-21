@@ -1,0 +1,20 @@
+BLACK = 1
+WHITE = -1
+
+FULL_MASK = (1 << 64) - 1
+
+FILE_A = 0x0101010101010101
+FILE_H = 0x8080808080808080
+NOT_FILE_A = FULL_MASK ^ FILE_A
+NOT_FILE_H = FULL_MASK ^ FILE_H
+
+CORNERS = (1 << 0) | (1 << 7) | (1 << 56) | (1 << 63)
+EDGES = (
+    # Rank 1 / Rank 8
+    0x00000000000000FF
+    | 0xFF00000000000000
+    # File A / File H
+    | FILE_A
+    | FILE_H
+) & (FULL_MASK ^ CORNERS)
+

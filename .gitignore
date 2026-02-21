@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+.env/
+.venv/
+env/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Generated reports (examples can be kept, but large JSONs should be excluded)
+# Uncomment if you don't want to commit reports:
+# reports/*.json
+
+# Numba cache
+.numba_cache/
+
+# OCaml build artifacts
+ocaml/_build/
+*.cmi
+*.cmo
+*.cmx
+*.o
+*.a
